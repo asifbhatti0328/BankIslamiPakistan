@@ -21,34 +21,105 @@ const Progress = () => {
 
   useEffect(() => {
 
-  const loadInvestmentRecords = async () => {
+    const loadInvestmentRecords = async () => {
       try {
-     const token= localStorage.getItem('token');
-      const response = await axios.post(backend_Url + '/user/invest-records', { userId, stateValue }, { headers: { token } });
+        const token = localStorage.getItem('token');
+        const response = await axios.post(backend_Url + '/user/invest-records', { userId, stateValue }, { headers: { token } });
         const records = response.data.investmentsData;
         setInvestmentRecords(records);
-    } catch (error) {
-      console.log(error)
+      } catch (error) {
+        console.log(error)
+      }
+
     }
 
-  }
-
-  loadInvestmentRecords();
-  },[userId,stateValue]);
+    loadInvestmentRecords();
+  }, [userId, stateValue]);
 
 
 
-console.log(investmentRecords);
+  console.log(investmentRecords);
 
   return (
-    <div className='pt-[70px]'>
+    <div className='pt-[70px] mb-[100px]'>
+
       <div className='flex justify-evenly flex-row items-center h-[40px] w-full'>
         <h1 onClick={() => handleTabClick('In Progress')} className={`text-1xl tab font-bold ${activeTab === 'In Progress' ? 'active' : ""}`}>In Progress</h1>
         <h1 onClick={() => handleTabClick('Complete')} className={`text-1xl tab font-bold ${activeTab === 'Complete' ? 'active' : ""}`}>Complete</h1>
         <h1 onClick={() => handleTabClick('Claimed')} className={`text-1xl tab font-bold ${activeTab === 'Claimed' ? 'active' : ""}`}>Claimed</h1>
       </div>
 
-      
+      {
+        investmentRecords &&
+        <div>
+          {investmentRecords.map((item, index) => (
+            <div className='p-4 mt-4 mb-8 bg-white border border-[1px solid black] rounded w-full' key={index}>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Company name:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.title}</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Total Profit %:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.returnRate}%</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Total Profit Amount:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.totalProfitAmount}</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Invest + Profit:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.investPlusProfit}</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Invested Amount:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.investmentAmount}</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Time Period:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.duraction} days</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Progress:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.progress} %</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Starting Date:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.startingDate}</h1>
+              </div>
+
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold'>Ending Date:</h1>
+                <h1 className='font-bold text-yellow-500'>{item.endingDate}</h1>
+              </div>
+
+              <div className='flex flex-row justify-between p-2'>
+                <h1 className='font-bold text-2xl'>Status:</h1>
+                <h1 className='font-bold bg-yellow-500 text-black rounded border border-[2px solid black] p-2'>{item.status}</h1>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      }
+
+
+      <div className='text-center'>
+        {investmentRecords.length ?
+          <h1 className='text-1xl font-bold'>NO MORE DATA</h1> :
+          <h1 className='text-1xl font-bold'>DATA NOT FOUND</h1>
+        }
+      </div>
+
+
     </div>
 
   )
