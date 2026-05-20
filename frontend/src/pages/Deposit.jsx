@@ -26,38 +26,38 @@ const Deposit = () => {
     event.preventDefault();
 
     if (accountHolderName === '' && accountNumber === '' && depositAmount === '' && depositMethod === '') {
-      setMsg('PLEASE FILL IN ALL FIELDS');
+      setMsg('Please Fill In All Fields');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
     
     if (accountHolderName === '') {
-      setMsg('PLEASE ENTER ACCOUNT HOLDER NAME');
+      setMsg('Please Enter Account Holder Name');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (accountNumber === '') {
-      setMsg('PLEASE ENTER ACCOUNT NUMBER');
+      setMsg('Please Enter Account Number');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
 
     if (depositAmount === '') {
-      setMsg('PLEASE ENTER DEPOSIT AMOUNT');
+      setMsg('Please Enter Deposit Amount');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (depositMethod === '') {
-      setMsg('PLEASE SELECT DEPOSIT METHOD');
+      setMsg('Please Select Deposit Method');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if(depositAmount < 1 || depositAmount > 1000000) {
-      setMsg('DEPOSIT AMOUNT BETWEEN PKR 1 - PKR 1,000,000');
+      setMsg('Deposit Amount Between PKR 1 - PKR 1,000,000');
       setTimeout(() => setMsg(null), 5000);
       return;
     }

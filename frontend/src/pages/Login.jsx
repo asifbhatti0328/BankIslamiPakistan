@@ -30,20 +30,20 @@ const Login = () => {
     event.preventDefault();
 
             if(phone === '' && password === ''){
-      setMsg('PLEASE FILL IN ALL FIELDS');
+      setMsg('Please Fill In All Fields');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
 
         if(phone === ''){
-      setMsg('PLEASE ENTER PHONE NUMBER');
+      setMsg('Please Enter Phone Number');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if(password === ''){
-      setMsg('PLEASE ENTER PASSWORD');
+      setMsg('Please Enter Password');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
