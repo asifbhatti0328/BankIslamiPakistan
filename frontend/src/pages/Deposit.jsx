@@ -3,13 +3,17 @@ import { NavLink } from 'react-router-dom'
 import { assets } from '../assets/assets'
 import { ShopContext } from '../context/shopContext'
 import axios from 'axios'
+import Message from '../pages/Message'
+
 
 const Deposit = () => {
-  const { token,navigate, backend_Url, } = useContext(ShopContext);
-        const savedUserData= localStorage.getItem('userData');
-      const userdata= (JSON.parse(savedUserData));
-      const userId= userdata._id;
-      const [userToken, setUserToken] = useState([]);
+  const { token, navigate, backend_Url, } = useContext(ShopContext);
+  const savedUserData = localStorage.getItem('userData');
+  const userdata = (JSON.parse(savedUserData));
+  const userId = userdata._id;
+  const [userToken, setUserToken] = useState([]);
+  const [msg, setMsg] = useState(null);
+
 
 
   const [accountHolderName, setaccountHolderName] = useState('');
@@ -20,17 +24,47 @@ const Deposit = () => {
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
-    if (!accountHolderName || !accountNumber || !depositAmount || !depositMethod) {
-      alert('Please fill in all the fields.');
+
+    if (accountHolderName === '' && accountNumber === '' && depositAmount === '' && depositMethod === '') {
+      setMsg('Please fill in all fields');
+      setTimeout(() => setMsg(null), 5000);
       return;
     }
+    
+    if (accountHolderName === '') {
+      setMsg('Please enter account holder name');
+      setTimeout(() => setMsg(null), 5000);
+      return;
+    }
+
+    if (accountNumber === '') {
+      setMsg('Please enter account number');
+      setTimeout(() => setMsg(null), 5000);
+      return;
+    }
+
+
+    if (depositAmount === '') {
+      setMsg('Please enter deposit amount');
+      setTimeout(() => setMsg(null), 5000);
+      return;
+    }
+
+    if (depositMethod === '') {
+      setMsg('Please select deposit method');
+      setTimeout(() => setMsg(null), 5000);
+      return;
+    }
+
+
+    const token = localStorage.getItem('token');
     setUserToken(token);
     try {
       if (userToken) {
-        const response = await axios.post(backend_Url + '/deposit', { userId,accountHolderName, accountNumber, depositAmount, depositMethod },{headers: {token} });
+        const response = await axios.post(backend_Url + '/deposit', { userId, accountHolderName, accountNumber, depositAmount, depositMethod }, { headers: { token } });
         console.log(response.data);
         if (response.data.success) {
-              navigate('/deposits-records')
+          navigate('/deposits-records')
         } else {
           console.log(response.data.message);
         }
@@ -43,7 +77,7 @@ const Deposit = () => {
   }
 
 
-  
+
 
   function copyBankName() {
     let text = document.getElementById("copyBankName").innerText;
@@ -82,6 +116,10 @@ const Deposit = () => {
 
   return (
     <div className='mt-[4rem]'>
+      {
+        msg ? <Message msg={msg} /> : null
+      }
+
       <div className='flex h-[2rem] pl-2 w-[60%] items-center justify-between'>
         <NavLink to={'/'}>
           <i class="fa fa-chevron-left mr-[4rem] ml-[1rem] font-bold text-black-900" aria-hidden="true"></i>
@@ -152,7 +190,7 @@ const Deposit = () => {
 
         <form onSubmit={onSubmitHandler}>
           <div className='w-[100%]'>
-            <select required onChange={(e) => setdepositMethod(e.target.value)} name="" id="" className='w-[100%] border rounded px-5 h-[4rem] mt-3'>
+            <select onChange={(e) => setdepositMethod(e.target.value)} name="" id="" className='w-[100%] border rounded px-5 h-[4rem] mt-3'>
               <option>Select Bank</option>
               <option value="Meezan Bank">Meezan Bank Limited (MBL)</option>
               <option value="United Bank">United Bank Limited (UBL)</option>
@@ -170,15 +208,15 @@ const Deposit = () => {
 
 
           <div className='my-3'>
-            <input required onChange={(e) => setaccountHolderName(e.target.value)} value={accountHolderName} className='w-[100%] px-5 py-5 border rounded' type="text" placeholder='Account Holder Name' />
+            <input onChange={(e) => setaccountHolderName(e.target.value)} value={accountHolderName} className='w-[100%] px-5 py-5 border rounded' type="text" placeholder='Account Holder Name' />
           </div>
 
           <div className='my-3'>
-            <input required onChange={(e) => setaccountNumber(e.target.value)} value={accountNumber} className='w-[100%] px-5 py-5 border rounded' type="number" placeholder='Account Number' />
+            <input onChange={(e) => setaccountNumber(e.target.value)} value={accountNumber} className='w-[100%] px-5 py-5 border rounded' type="number" placeholder='Account Number' />
           </div>
 
           <div className='my-3'>
-            <input required onChange={(e) => setdepositAmount(e.target.value)} value={depositAmount} className='w-[100%] px-5 py-5 border rounded' type="number" min={1} max={1000000} placeholder='Amount' />
+            <input onChange={(e) => setdepositAmount(e.target.value)} value={depositAmount} className='w-[100%] px-5 py-5 border rounded' type="number" min={1} max={1000000} placeholder='Amount' />
           </div>
 
           <div >

@@ -16,6 +16,7 @@ const DepositsRecords = () => {
 
   const loadDeposits = async () => {
     try {
+      const token= localStorage.getItem('token');
       const response = await axios.post(backend_Url + '/deposits-records', { userId },{headers: {token} });
       const deposits= response.data.depositsData;
       setdeposits(deposits.reverse());
@@ -42,9 +43,9 @@ const DepositsRecords = () => {
       </div>
 
 
-      <div className='bg-black/5 p-2 rounded text-center'>
+      <div className='p-2'>
     {
-      deposit.length && 
+      deposit && 
       <div>
         {
           deposit.map((item, index)=> (
@@ -91,8 +92,8 @@ const DepositsRecords = () => {
       </div>
       <div className='text-center pt-2'>
         {deposit.length ?
-          <h1 className='text-1xl font-bold'>No more</h1> :
-          <h1 className='text-1xl font-bold'>Data Not found.</h1>
+          <h1 className='text-1xl font-bold'>NO MORE DATA</h1> :
+          <h1 className='text-1xl font-bold'>DATA NOT FOUND</h1>
         }
       </div>
 

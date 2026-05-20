@@ -61,6 +61,7 @@ const PlanInfo = () => {
     console.log("investment done");
 
     try {
+      const token= localStorage.getItem('token');
       if (token) {
         const response = await axios.post(backend_Url + '/user/invest', { userId: userdata._id, title: plan.title, returnRate: plan.returnRate, totalProfitAmount: profit * plan.duration, investmentAmount: investAmount, investPlusProfit: profit * plan.duration + parseInt(investAmount), duraction: plan.duration}, { headers: { token } });
         console.log(response.data);
