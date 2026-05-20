@@ -55,7 +55,7 @@ const DepositsRecords = () => {
 
           <div className='flex items-center justify-between'>
             <p className='font-bold'>Deposit Amount</p>
-            <p className='font-bold text-yellow-500'>{item.depositAmount.toLocaleString()}</p>
+            <p className='font-bold text-yellow-500'>PKR {item.depositAmount.toLocaleString()}</p>
           </div>
           <div className='flex items-center justify-between'>
             <p className='font-bold'>Bank Name</p>

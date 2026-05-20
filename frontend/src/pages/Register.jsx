@@ -31,31 +31,31 @@ const Register = () => {
     event.preventDefault();
 
     if (fullName === '' && email === '' && phone === '' && password === '') {
-      setMsg('Please fill in all fields');
+      setMsg('PLEASE FILL IN ALL FIELDS');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (fullName === '') {
-      setMsg('Please enter your full name');
+      setMsg('PLEASE ENTER YOUR FULL NAME');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (email === '') {
-      setMsg('Please enter your email');
+      setMsg('PLEASE ENTER YOUR EMAIL');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (phone === '') {
-      setMsg('Please enter your phone number');
+      setMsg('PLEASE ENTER YOUR PHONE NUMBER');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (password === '') {
-      setMsg('Please enter a password');
+      setMsg('PLEASE ENTER A PASSWORD');
       setTimeout(() => setMsg(null), 5000);
       return;
     }

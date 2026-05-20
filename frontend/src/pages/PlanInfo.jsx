@@ -47,13 +47,13 @@ const PlanInfo = () => {
   const investmentHandler = async (e) => {
     e.preventDefault
     if (investAmount < plan.min || investAmount > plan.max) {
-      setMsg(`Please enter an amount between ${plan.investmentRange}`);
+      setMsg(`PLEASE ENTER AN AMOUNT BETWEEN ${plan.investmentRange}`);
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (investAmount > userdata.availableBalance) {
-      setMsg(`Insufficient Balance. Available Balance: PKR ${userdata.availableBalance.toLocaleString()}`);
+      setMsg(`INSUFFICIENT BALANCE. AVAILABLE BALANCE: PKR ${userdata.availableBalance.toLocaleString()}`);
       setTimeout(() => setMsg(null), 5000);
       return;
     }

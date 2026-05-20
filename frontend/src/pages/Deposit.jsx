@@ -26,32 +26,38 @@ const Deposit = () => {
     event.preventDefault();
 
     if (accountHolderName === '' && accountNumber === '' && depositAmount === '' && depositMethod === '') {
-      setMsg('Please fill in all fields');
+      setMsg('PLEASE FILL IN ALL FIELDS');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
     
     if (accountHolderName === '') {
-      setMsg('Please enter account holder name');
+      setMsg('PLEASE ENTER ACCOUNT HOLDER NAME');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (accountNumber === '') {
-      setMsg('Please enter account number');
+      setMsg('PLEASE ENTER ACCOUNT NUMBER');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
 
     if (depositAmount === '') {
-      setMsg('Please enter deposit amount');
+      setMsg('PLEASE ENTER DEPOSIT AMOUNT');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
 
     if (depositMethod === '') {
-      setMsg('Please select deposit method');
+      setMsg('PLEASE SELECT DEPOSIT METHOD');
+      setTimeout(() => setMsg(null), 5000);
+      return;
+    }
+
+    if(depositAmount < 1 || depositAmount > 1000000) {
+      setMsg('DEPOSIT AMOUNT BETWEEN PKR 1 - PKR 1,000,000');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
@@ -216,7 +222,7 @@ const Deposit = () => {
           </div>
 
           <div className='my-3'>
-            <input onChange={(e) => setdepositAmount(e.target.value)} value={depositAmount} className='w-[100%] px-5 py-5 border rounded' type="number" min={1} max={1000000} placeholder='Amount' />
+            <input onChange={(e) => setdepositAmount(e.target.value)} value={depositAmount} className='w-[100%] px-5 py-5 border rounded' type="number"  placeholder='Amount' />
           </div>
 
           <div >
