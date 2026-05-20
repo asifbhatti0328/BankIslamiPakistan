@@ -115,7 +115,7 @@ const Progress = () => {
       <div className='text-center'>
         {investmentRecords.length ?
           <h1 className='text-1xl font-bold'>NO MORE DATA</h1> :
-          <h1 className='text-1xl font-bold'>DATA NOT FOUND</h1>
+          <h1 className='text-1xl mt-[50%] font-bold'>DATA NOT FOUND</h1>
         }
       </div>
 
