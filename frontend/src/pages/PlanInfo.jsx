@@ -1,13 +1,13 @@
-import React, { useState,useEffect, useContext } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import axios from 'axios'
-import { NavLink,useParams} from 'react-router-dom'
+import { NavLink, useParams } from 'react-router-dom'
 import Message from '../pages/Message'
 import { ShopContext } from '../context/shopContext'
 
 const PlanInfo = () => {
-    const { token, navigate, backend_Url, } = useContext(ShopContext);
-  const {planId}= useParams();
-  const [plan,setPlan]= useState([]);
+  const { token, navigate, backend_Url, } = useContext(ShopContext);
+  const { planId } = useParams();
+  const [plan, setPlan] = useState([]);
   const [investAmount, setinvestAmount] = useState('');
   let profit = (investAmount * plan.returnRate) / 100;
 
@@ -16,11 +16,11 @@ const PlanInfo = () => {
   const [msg, setMsg] = useState(null);
 
 
-    const loadInvestmentPlans = async () => {
+  const loadInvestmentPlans = async () => {
     try {
       const response = await axios.get(backend_Url + '/investment-plans');
       const plans = response.data.investmentPlans;
-      const p= plans.find(plan => plan._id === planId)
+      const p = plans.find(plan => plan._id === planId)
       setPlan(p);
     } catch (error) {
       console.log(error)
@@ -39,12 +39,12 @@ const PlanInfo = () => {
     if (e.target.value <= plan.max) {
       setinvestAmount(e.target.value);
     }
-          e.preventDefault();
+    e.preventDefault();
   }
 
 
 
-  const investmentHandler = (e) => {
+  const investmentHandler = async (e) => {
     e.preventDefault
     if (investAmount < plan.min || investAmount > plan.max) {
       setMsg(`Please enter an amount between ${plan.investmentRange}`);
@@ -52,20 +52,35 @@ const PlanInfo = () => {
       return;
     }
 
-      if (investAmount > userdata.availableBalance) {
-        setMsg(`Insufficient Balance. Available Balance: PKR ${userdata.availableBalance.toLocaleString()}`);
-        setTimeout(() => setMsg(null), 5000);
-        return;
-      }
+    if (investAmount > userdata.availableBalance) {
+      setMsg(`Insufficient Balance. Available Balance: PKR ${userdata.availableBalance.toLocaleString()}`);
+      setTimeout(() => setMsg(null), 5000);
+      return;
+    }
 
-                      console.log("investment done");
+    console.log("investment done");
+
+    try {
+      if (token) {
+        const response = await axios.post(backend_Url + '/user/invest', { userId: userdata._id, title: plan.title, returnRate: plan.returnRate, totalProfitAmount: profit * plan.duration, investmentAmount: investAmount, investPlusProfit: profit * plan.duration + parseInt(investAmount), duraction: plan.duration}, { headers: { token } });
+        console.log(response.data);
+        if (response.data.success) {
+          navigate('/progress');
+        } else {
+          console.log(response.data.message);
+        }
+
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
 
 
   };
 
 
-  const onsubmitHandler= (e)=> {
-  e.preventDefault();
+  const onsubmitHandler = (e) => {
+    e.preventDefault();
   };
 
   return (
@@ -90,7 +105,7 @@ const PlanInfo = () => {
           <h1 className=' font-1xl mb-2 font-bold text-center'>{plan.investmentRange}</h1>
 
           <div className='flex items-center justify-center'>
-            <input placeholder={plan.investmentRange}  value={investAmount} onChange={onChangeHandler} className='w-[60%] px-5 py-5 border rounded' type="Number" />
+            <input placeholder={plan.investmentRange} value={investAmount} onChange={onChangeHandler} className='w-[60%] px-5 py-5 border rounded' type="Number" />
           </div>
 
 

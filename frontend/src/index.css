@@ -70,3 +70,12 @@
 .box-availableBalance{
     background: #833AB4;
 }
+
+
+.tab{
+    cursor: pointer;
+}
+
+.tab.active{
+   border-bottom: 2px solid green;
+}
