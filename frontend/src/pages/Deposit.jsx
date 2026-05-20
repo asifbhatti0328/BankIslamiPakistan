@@ -56,8 +56,8 @@ const Deposit = () => {
       return;
     }
 
-    if(depositAmount < 1 || depositAmount > 1000000) {
-      setMsg('Deposit Amount Between PKR 1 - PKR 1,000,000');
+    if(depositAmount < 500 || depositAmount > 1000000) {
+      setMsg('Deposit Amount Between PKR 500 - PKR 1,000,000');
       setTimeout(() => setMsg(null), 5000);
       return;
     }
