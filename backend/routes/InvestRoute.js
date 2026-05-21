@@ -13,4 +13,3 @@ investRouter.post('/user/invest',authUser,investUser);
 
 
 export  {findInvestRouter,investRouter};
-
