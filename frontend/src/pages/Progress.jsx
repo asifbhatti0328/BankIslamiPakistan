@@ -53,7 +53,7 @@ const Progress = () => {
         investmentRecords &&
         <div>
           {investmentRecords.map((item, index) => (
-            <div className='p-4 mt-[5rem] ml-5 mr-5 mb-8 shadow-lg bg-white border border-[1px solid black] rounded' key={index}>
+            <div className='p-4 mt-[5rem] ml-2 mr-2 mb-[5rem] md:grid md:w-[400px] shadow-lg bg-white border border-[1px solid black] rounded' key={index}>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Company name:</h1>
