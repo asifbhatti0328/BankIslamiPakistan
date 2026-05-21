@@ -8,6 +8,7 @@ const investRouter= express.Router();
 
 
 
+
 findInvestRouter.post('/user/invest-records',authUser,findInvestUser);
 investRouter.post('/user/invest',authUser,investUser);
 

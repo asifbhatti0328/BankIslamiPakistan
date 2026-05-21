@@ -85,25 +85,27 @@ const Progress = () => {
                 <h1 className='font-bold text-yellow-500'>{item.duraction} days</h1>
               </div>
 
-              <div className='flex flex-row justify-between p-2'>
+              <div className='flex flex-row items-center justify-between p-2'>
                 <h1 className='font-bold'>Progress:</h1>
                 <h1 className='font-bold text-yellow-500'>{item.progress} %</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Starting Date:</h1>
-                <h1 className='font-bold text-yellow-500'>{new Date(item.startingDate).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',hour12: true }).replace(/\//g, '-')}</h1>
+                <h1 className='font-bold text-yellow-500'>{new Date(item.startingDate).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }).replace(/\//g, '-')}</h1>
               </div>
 
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Ending Date:</h1>
-                <h1 className='font-bold text-yellow-500'>{new Date(item.endingDate).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',hour12: true }).replace(/\//g, '-')}</h1>
+                <h1 className='font-bold text-yellow-500'>{new Date(item.endingDate).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }).replace(/\//g, '-')}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold text-2xl'>Status:</h1>
-                <h1 className='font-bold bg-yellow-500 text-white rounded border border-[2px solid black] p-2'>{item.status}</h1>
+                <h1 className={`${item.status === 'completed' ? 'text-white bg-yellow-500' : 'text-yellow-500'}  font-bold rounded border border-[2px solid black] p-2`} >
+                  {item.status}
+                </h1>
               </div>
 
             </div>

@@ -36,6 +36,28 @@ const investUser = async (req, res) => {
 const findInvestUser = async (req, res) => {
     try {
         const { userId,  stateValue} = req.body;
+                const investData = await investModel.find({ userId, status: stateValue });
+
+                for (let invest of investData) {
+                    const now = new Date();
+                    const start = new Date(invest.startingDate);
+                    const end = new Date(invest.endingDate);
+
+                    if(now >= end) {
+                  inv.progress = 100;
+                    invest.status = 'completed';
+                    }else if(now > start) {
+                        const totalDuration = end - start;
+                        const elapsed = now - start;
+                        invest.progress = Number(((elapsed / totalDuration) * 100).toFixed(2));
+                        invest.status = 'running';
+                    }
+
+                    await invest.save();
+                }
+ 
+
+
         const investmentsData = await investModel.find({ userId, status: stateValue });
         res.json({ success: true, investmentsData });
 
@@ -51,4 +73,5 @@ const findInvestUser = async (req, res) => {
 
 
 
-export { investUser, findInvestUser };
+
+export { investUser, findInvestUser};

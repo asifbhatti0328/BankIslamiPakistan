@@ -79,3 +79,10 @@
 .tab.active{
    border-bottom: 2px solid green;
 }
+
+
+.progress{
+    border: 4px solid purple;
+}
+
+

@@ -9,8 +9,8 @@ import {findDepositsRouter,depositRouter} from './routes/depositRoute.js'
 import {withdrawalRouter} from './routes/withdrawalRoute.js';
 import {bindAccountRouter,findAccountRouter} from './routes/bindAccount.js'
 import {investRouter,findInvestRouter} from './routes/InvestRoute.js';
-
 import connectCloudinary from './config/cloudinary.js'
+
 
 
 
