@@ -67,17 +67,17 @@ const Progress = () => {
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Total Profit Amount:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.totalProfitAmount.toLocaleString()}</h1>
+                <h1 className='font-bold text-yellow-500'>PKR {item.totalProfitAmount.toLocaleString()}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Invest + Profit:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.investPlusProfit.toLocaleString()}</h1>
+                <h1 className='font-bold text-yellow-500'>PKR {item.investPlusProfit.toLocaleString()}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Invested Amount:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.investmentAmount.toLocaleString()}</h1>
+                <h1 className='font-bold text-yellow-500'>PKR {item.investmentAmount.toLocaleString()}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
