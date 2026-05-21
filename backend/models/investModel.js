@@ -11,7 +11,7 @@ const investSchema = new mongoose.Schema({
     progress: {type:Number,default: 0},
     startingDate: {type:Date,required:true},
     endingDate: {type:Date,required:true},
-    status: {type:String,enum:['In Progress','Complete','Claimed'],default:'In Progress'},
+    status: {type:String,enum:['running','complete','claimed'],default:'running'},
 })
 
 const investModel= mongoose.models.invest || mongoose.model('invest', investSchema);

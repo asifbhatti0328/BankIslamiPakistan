@@ -4,8 +4,8 @@ import { ShopContext } from '../context/shopContext'
 
 const Progress = () => {
   const { token, backend_Url, } = useContext(ShopContext);
-  const [stateValue, setStateValue] = useState('In Progress');
-  const [activeTab, setActiveTab] = useState('In Progress');
+  const [stateValue, setStateValue] = useState('running');
+  const [activeTab, setActiveTab] = useState('running');
   const [investmentRecords, setInvestmentRecords] = useState([]);
 
   const savedUserData = localStorage.getItem('userData');
@@ -44,16 +44,16 @@ const Progress = () => {
     <div className='pt-[55px] mb-[100px] bg-yellow-50'>
 
       <div className='fixed bg-white pb-2 z-50 flex justify-evenly flex-row items-center h-[40px] w-full'>
-        <h1 onClick={() => handleTabClick('In Progress')} className={`text-1xl tab font-bold ${activeTab === 'In Progress' ? 'active' : ""}`}>In Progress</h1>
-        <h1 onClick={() => handleTabClick('Complete')} className={`text-1xl tab font-bold ${activeTab === 'Complete' ? 'active' : ""}`}>Complete</h1>
-        <h1 onClick={() => handleTabClick('Claimed')} className={`text-1xl tab font-bold ${activeTab === 'Claimed' ? 'active' : ""}`}>Claimed</h1>
+        <h1 onClick={() => handleTabClick('running')} className={`text-1xl tab font-bold ${activeTab === 'running' ? 'active' : ""}`}>Running</h1>
+        <h1 onClick={() => handleTabClick('completed')} className={`text-1xl tab font-bold ${activeTab === 'completed' ? 'active' : ""}`}>Complete</h1>
+        <h1 onClick={() => handleTabClick('claimed')} className={`text-1xl tab font-bold ${activeTab === 'claimed' ? 'active' : ""}`}>Claimed</h1>
       </div>
 
       {
         investmentRecords &&
         <div>
           {investmentRecords.map((item, index) => (
-            <div className='p-4 mt-[5rem] mb-8 bg-white border border-[1px solid black] rounded w-full' key={index}>
+            <div className='p-4 mt-[5rem] ml-5 mr-5 mb-8 bg-white border border-[1px solid black] rounded' key={index}>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Company name:</h1>
@@ -103,7 +103,7 @@ const Progress = () => {
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold text-2xl'>Status:</h1>
-                <h1 className='font-bold bg-yellow-500 text-black rounded border border-[2px solid black] p-2'>{item.status}</h1>
+                <h1 className='font-bold bg-yellow-500 text-white rounded border border-[2px solid black] p-2'>{item.status}</h1>
               </div>
 
             </div>
