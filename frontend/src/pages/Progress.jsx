@@ -26,7 +26,7 @@ const Progress = () => {
         const token = localStorage.getItem('token');
         const response = await axios.post(backend_Url + '/user/invest-records', { userId, stateValue }, { headers: { token } });
         const records = response.data.investmentsData;
-        setInvestmentRecords(records);
+        setInvestmentRecords(records.reverse());
       } catch (error) {
         console.log(error)
       }
@@ -67,17 +67,17 @@ const Progress = () => {
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Total Profit Amount:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.totalProfitAmount}</h1>
+                <h1 className='font-bold text-yellow-500'>{item.totalProfitAmount.toLocaleString()}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Invest + Profit:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.investPlusProfit}</h1>
+                <h1 className='font-bold text-yellow-500'>{item.investPlusProfit.toLocaleString()}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Invested Amount:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.investmentAmount}</h1>
+                <h1 className='font-bold text-yellow-500'>{item.investmentAmount.toLocaleString()}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>

@@ -23,6 +23,7 @@ const BindAccount = () => {
       alert('Please fill in all the fields.');
       return;
     }
+    const token= localStorage.getItem('token');
     setUserToken(token);
 
     try {
