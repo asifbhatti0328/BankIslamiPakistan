@@ -54,6 +54,7 @@ const Withdrawal = () => {
 
   const loadBindAccountInfo = async () => {
     try {
+      const token= localStorage.getItem('token');
       if (!userToken) {
         return null
       }
