@@ -44,8 +44,8 @@ const Progress = () => {
     <div className='pt-[55px] mb-[100px] bg-yellow-50'>
 
       <div className='fixed bg-white pb-2 z-50 flex justify-evenly flex-row items-center h-[40px] w-full'>
-        <h1 onClick={() => handleTabClick('running')} className={`text-1xl tab font-bold ${activeTab === 'running' ? 'active' : ""}`}>Running</h1>
-        <h1 onClick={() => handleTabClick('completed')} className={`text-1xl tab font-bold ${activeTab === 'completed' ? 'active' : ""}`}>Complete</h1>
+        <h1 onClick={() => handleTabClick('running')} className={`text-1xl tab font-bold ${activeTab === 'running' ? 'active' : ""}`}>In Progress</h1>
+        <h1 onClick={() => handleTabClick('completed')} className={`text-1xl tab font-bold ${activeTab === 'completed' ? 'active' : ""}`}>Completed</h1>
         <h1 onClick={() => handleTabClick('claimed')} className={`text-1xl tab font-bold ${activeTab === 'claimed' ? 'active' : ""}`}>Claimed</h1>
       </div>
 
