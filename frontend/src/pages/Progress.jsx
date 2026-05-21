@@ -41,7 +41,7 @@ const Progress = () => {
   console.log(investmentRecords);
 
   return (
-    <div className='pt-[55px] mb-[100px] bg-yellow-50'>
+    <div className='pt-[55px] mb-[100px'>
 
       <div className='fixed bg-white pb-2 z-50 flex justify-evenly flex-row items-center h-[40px] w-full'>
         <h1 onClick={() => handleTabClick('running')} className={`text-1xl tab font-bold ${activeTab === 'running' ? 'active' : ""}`}>In Progress</h1>
@@ -53,7 +53,7 @@ const Progress = () => {
         investmentRecords &&
         <div>
           {investmentRecords.map((item, index) => (
-            <div className='p-4 mt-[5rem] ml-5 mr-5 mb-8 bg-white border border-[1px solid black] rounded' key={index}>
+            <div className='p-4 mt-[5rem] ml-5 mr-5 mb-8 shadow-lg bg-white border border-[1px solid black] rounded' key={index}>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Company name:</h1>

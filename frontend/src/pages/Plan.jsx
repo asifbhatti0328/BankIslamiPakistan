@@ -42,7 +42,7 @@ const Plan = () => {
         <div>
           {
             investmentPlans.map((plan, index) => (
-              <div key={index} className='p-2 mx-2 my-4 rounded  plans bg-slate-0 shadow-lg'>
+              <div key={index} className='p-2 mx-2 my-4 mb-[5rem] rounded  plans bg-slate-0 shadow-lg'>
                 <div className='flex justify-around items-center'>
                   <img className='h-[150px] w-[200px] rounded' src={assets.bike} alt="" />
                   <h2 className='text-yellow-500 font-bold'>{plan.returnRate}%</h2>
