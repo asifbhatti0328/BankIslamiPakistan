@@ -41,9 +41,9 @@ const Progress = () => {
   console.log(investmentRecords);
 
   return (
-    <div className='pt-[70px] mb-[100px]'>
+    <div className='pt-[55px] mb-[100px] bg-yellow-50'>
 
-      <div className='flex justify-evenly flex-row items-center h-[40px] w-full'>
+      <div className='fixed bg-white pb-2 z-50 flex justify-evenly flex-row items-center h-[40px] w-full'>
         <h1 onClick={() => handleTabClick('In Progress')} className={`text-1xl tab font-bold ${activeTab === 'In Progress' ? 'active' : ""}`}>In Progress</h1>
         <h1 onClick={() => handleTabClick('Complete')} className={`text-1xl tab font-bold ${activeTab === 'Complete' ? 'active' : ""}`}>Complete</h1>
         <h1 onClick={() => handleTabClick('Claimed')} className={`text-1xl tab font-bold ${activeTab === 'Claimed' ? 'active' : ""}`}>Claimed</h1>
@@ -53,7 +53,7 @@ const Progress = () => {
         investmentRecords &&
         <div>
           {investmentRecords.map((item, index) => (
-            <div className='p-4 mt-4 mb-8 bg-white border border-[1px solid black] rounded w-full' key={index}>
+            <div className='p-4 mt-[5rem] mb-8 bg-white border border-[1px solid black] rounded w-full' key={index}>
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Company name:</h1>
@@ -92,13 +92,13 @@ const Progress = () => {
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Starting Date:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.startingDate}</h1>
+                <h1 className='font-bold text-yellow-500'>{new Date(item.startingDate).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',hour12: true }).replace(/\//g, '-')}</h1>
               </div>
 
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Ending Date:</h1>
-                <h1 className='font-bold text-yellow-500'>{item.endingDate}</h1>
+                <h1 className='font-bold text-yellow-500'>{new Date(item.endingDate).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',hour12: true }).replace(/\//g, '-')}</h1>
               </div>
 
               <div className='flex flex-row justify-between p-2'>

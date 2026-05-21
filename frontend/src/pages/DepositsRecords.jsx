@@ -32,7 +32,7 @@ const DepositsRecords = () => {
 
 
   return (
-    <div className='py-[70px]'>
+    <div className='py-[70px] bg-yellow-50'>
 
       <div className='flex h-[2rem] pl-2 mb-5 w-[70%] items-center justify-between'>
         <NavLink to={'/'}>
@@ -50,7 +50,7 @@ const DepositsRecords = () => {
         {
           deposit.map((item, index)=> (
             
-        <div key={index} className='bg-white flex flex-col justify-between border border-[1px solid black] w-full h-[250px] rounded p-3 mb-8'>
+        <div key={index} className='bg-white flex flex-col justify-between border border-[1px solid black] w-full h-[250px] rounded p-3 mt-5 mb-[5rem]'>
 
 
           <div className='flex items-center justify-between'>
@@ -75,8 +75,8 @@ const DepositsRecords = () => {
           </div>
 
           <div className='flex items-center justify-between'>
-            <p className='font-bold'>Status</p>
-            <p className='font-bold text-yellow-500'>{item.depositStatus}</p>
+            <p className='font-bold text-2xl'>Status</p>
+            <p className='font-bold bg-yellow-500 text-white rounded border border-[2px solid black] p-2'>{item.depositStatus}</p>
           </div>
 
 
