@@ -135,14 +135,14 @@ const Progress = () => {
                 item.status === 'completed' ?
                   <div onClick={() => item.status === 'completed' && completed(item)} className='flex flex-row justify-between p-2'>
                     <h1 className='font-bold text-2xl'>Status:</h1>
-                    <h1 className={`${item.status === 'completed' ? 'text-white bg-yellow-500' : 'text-yellow-500'}  font-bold rounded border border-[2px solid black] p-2`} >
+                    <h1 className={`${item.status === 'completed' ? 'text-white bg-yellow-500' : 'text-yellow-500'} cursor-pointer font-bold rounded border border-[2px solid black] p-2`} >
                       {item.status}
                     </h1>
                   </div> :
 
                   <div className='flex flex-row justify-between p-2'>
                     <h1 className='font-bold text-2xl'>Status:</h1>
-                    <h1 className={`${item.status === 'completed' ? 'text-white bg-yellow-500' : 'text-yellow-500'}  font-bold rounded border border-[2px solid black] p-2`} >
+                    <h1 className={`${item.status === 'completed' ? 'text-white bg-yellow-500' : 'text-yellow-500'} cursor-pointer font-bold rounded border border-[2px solid black] p-2`} >
                       {item.status}
                     </h1>
                   </div>
