@@ -67,7 +67,7 @@ const Home = () => {
             </div>
 
             {
-              userData ?
+              userData.availableBalance !== undefined ?
               <div onClick={data}>
                 {show ? <h1 className='mr-[5rem] hide cursor-pointer'><i class="fa-solid fa-eye-slash"></i> Hide</h1>
                   : <h1 className='mr-[5rem] hide cursor-pointer'> <i class="fa-solid fa-eye"></i> Show</h1>}
