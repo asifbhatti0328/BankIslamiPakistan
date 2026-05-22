@@ -7,6 +7,10 @@ import mongoose from 'mongoose';
 const investUser = async (req, res) => {
     try {
         const { userId, title, returnRate, totalProfitAmount, investmentAmount, investPlusProfit, duraction } = req.body;
+        const user = await userModel.findById(userId);
+        user.availableBalance = user.availableBalance - investmentAmount;
+        user.totalInvest = user.totalInvest + investmentAmount;
+        await user.save();
 
         const newInvestment = new investModel({
             userId,
@@ -35,27 +39,30 @@ const investUser = async (req, res) => {
 //Route for user find investment
 const findInvestUser = async (req, res) => {
     try {
-        const { userId,  stateValue} = req.body;
-                const investData = await investModel.find({ userId, status: stateValue });
+        const { userId, stateValue } = req.body;
+        const investData = await investModel.find({ userId, status: stateValue });
 
-                for (let invest of investData) {
-                    const now = new Date();
-                    const start = new Date(invest.startingDate);
-                    const end = new Date(invest.endingDate);
+        for (let invest of investData) {
+            const now = new Date();
+            const start = new Date(invest.startingDate);
+            const end = new Date(invest.endingDate);
 
-                    if(now >= end) {
-                  inv.progress = 100;
-                    invest.status = 'completed';
-                    }else if(now > start) {
-                        const totalDuration = end - start;
-                        const elapsed = now - start;
-                        invest.progress = Number(((elapsed / totalDuration) * 100).toFixed(2));
-                        invest.status = 'running';
-                    }
+            if (now >= end && invest.status === 'claimed') {
+                invest.progress = 100;
+                invest.status = 'claimed';
+            } else if (now >= end) {
+                invest.progress = 100;
+                invest.status = 'completed';
+            } else if (now > start) {
+                const totalDuration = end - start;
+                const elapsed = now - start;
+                invest.progress = Number(((elapsed / totalDuration) * 100).toFixed(2));
+                invest.status = 'running';
+            }
 
-                    await invest.save();
-                }
- 
+            await invest.save();
+        }
+
 
 
         const investmentsData = await investModel.find({ userId, status: stateValue });
@@ -72,6 +79,31 @@ const findInvestUser = async (req, res) => {
 
 
 
+//Route for user completed investment
+const completedInvestUser = async (req, res) => {
+    try {
+        const { investmentId,userId,investPlusProfit } = req.body;
+               const user = await userModel.findById(userId);
+        user.availableBalance = user.availableBalance + investPlusProfit;
+        await user.save();
+        const investData = await investModel.findById(investmentId);
+        investData.status = 'claimed';
+        await investData.save();
+
+        res.json({ success: true, message: "Investment claimed successfully." });
 
 
-export { investUser, findInvestUser};
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: error.message })
+
+    }
+}
+
+
+
+
+
+
+
+export { investUser, findInvestUser,completedInvestUser };

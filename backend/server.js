@@ -8,7 +8,7 @@ import findUserRouter from './routes/findUserRoute.js';
 import {findDepositsRouter,depositRouter} from './routes/depositRoute.js'
 import {withdrawalRouter} from './routes/withdrawalRoute.js';
 import {bindAccountRouter,findAccountRouter} from './routes/bindAccount.js'
-import {investRouter,findInvestRouter} from './routes/InvestRoute.js';
+import {investRouter,findInvestRouter,completedInvestRouter} from './routes/InvestRoute.js';
 import connectCloudinary from './config/cloudinary.js'
 
 
@@ -45,6 +45,8 @@ app.use('/',findAccountRouter);
 app.use('/',findDepositsRouter);
 app.use('/',investRouter);
 app.use('/',findInvestRouter);
+app.use('/',completedInvestRouter);
+
 
 
 

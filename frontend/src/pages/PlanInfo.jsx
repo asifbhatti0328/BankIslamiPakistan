@@ -5,19 +5,25 @@ import Message from '../pages/Message'
 import { ShopContext } from '../context/shopContext'
 
 const PlanInfo = () => {
+  const [userdata, setUserData] = useState(null);
   const { token, navigate, backend_Url, } = useContext(ShopContext);
   const { planId } = useParams();
   const [plan, setPlan] = useState([]);
   const [investAmount, setinvestAmount] = useState('');
   let profit = (investAmount * plan.returnRate) / 100;
-
-  const savedUserData = localStorage.getItem('userData');
-  const userdata = (JSON.parse(savedUserData));
   const [msg, setMsg] = useState(null);
+
+
+
+
+
 
 
   const loadInvestmentPlans = async () => {
     try {
+      const token = localStorage.getItem('token');
+      const UserData = await axios.post(backend_Url + '/user', {}, { headers: { token } });
+      setUserData(UserData.data.user);
       const response = await axios.get(backend_Url + '/investment-plans');
       const plans = response.data.investmentPlans;
       const p = plans.find(plan => plan._id === planId)
@@ -61,9 +67,9 @@ const PlanInfo = () => {
     console.log("investment done");
 
     try {
-      const token= localStorage.getItem('token');
+      const token = localStorage.getItem('token');
       if (token) {
-        const response = await axios.post(backend_Url + '/user/invest', { userId: userdata._id, title: plan.title, returnRate: plan.returnRate, totalProfitAmount: profit * plan.duration, investmentAmount: investAmount, investPlusProfit: profit * plan.duration + parseInt(investAmount), duraction: plan.duration}, { headers: { token } });
+        const response = await axios.post(backend_Url + '/user/invest', { userId: userdata._id, title: plan.title, returnRate: plan.returnRate, totalProfitAmount: profit * plan.duration, investmentAmount: investAmount, investPlusProfit: profit * plan.duration + parseInt(investAmount), duraction: plan.duration }, { headers: { token } });
         console.log(response.data);
         if (response.data.success) {
           navigate('/progress');
@@ -99,7 +105,7 @@ const PlanInfo = () => {
       </div>
       <form action="" onSubmit={onsubmitHandler}>
         <div className='p-3 pt-4 mt-8'>
-          <h1 className=' text-[0.8rem] font-bold text-center text-blue-500'> Available Balance : PKR {userdata.availableBalance.toLocaleString()} </h1>
+          <h1 className=' text-[0.8rem] font-bold text-center text-blue-500'> Available Balance : PKR {userdata?.availableBalance?.toLocaleString()} </h1>
           <h1 className=' text-3xl pt-3 font-bold text-center text-yellow-500'>PKR {investAmount} </h1>
 
           <h1 className=' mt-3 font-1xl font-bold text-center'>Please Add Amount between</h1>

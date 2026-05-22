@@ -9,17 +9,17 @@ const Home = () => {
   const [userData, setuserData] = useState(() => {
     const savedUserData = localStorage.getItem('userData');
     return savedUserData ? JSON.parse(savedUserData) : [];
-  })
-    ;
+  });
 
   const loaduserData = async () => {
+    const token= localStorage.getItem('token');
     try {
       if (!token) {
         return null
       }
       const response = await axios.post(backend_Url + '/user', {}, { headers: { token } });
       setuserData(response.data.user);
-      localStorage.setItem("userData", JSON.stringify(response.data.user));
+      localStorage.setItem('userData', JSON.stringify(response.data.user));
     } catch (error) {
       console.log(error)
     }
@@ -28,7 +28,7 @@ const Home = () => {
 
   useEffect(() => {
     loaduserData();
-  }, [])
+  }, [token])
 
 
 
@@ -67,7 +67,7 @@ const Home = () => {
             </div>
 
             {
-              userData.availableBalance ?
+              userData ?
               <div onClick={data}>
                 {show ? <h1 className='mr-[5rem] hide cursor-pointer'><i class="fa-solid fa-eye-slash"></i> Hide</h1>
                   : <h1 className='mr-[5rem] hide cursor-pointer'> <i class="fa-solid fa-eye"></i> Show</h1>}
