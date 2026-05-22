@@ -9,7 +9,7 @@ const investUser = async (req, res) => {
         const { userId, title, returnRate, totalProfitAmount, investmentAmount, investPlusProfit, duraction } = req.body;
         const user = await userModel.findById(userId);
         user.availableBalance = user.availableBalance - investmentAmount;
-        user.totalInvest = user.totalInvest + investmentAmount;
+        user.totalInvest = user.totalInvest + Number(investmentAmount);
         await user.save();
 
         const newInvestment = new investModel({
