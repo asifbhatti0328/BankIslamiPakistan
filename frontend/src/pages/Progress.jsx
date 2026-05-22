@@ -14,7 +14,7 @@ const Progress = () => {
   const savedUserData = localStorage.getItem('userData');
   const userdata = (JSON.parse(savedUserData));
   const userId = userdata._id;
-  
+
 
 
   const handleTabClick = async (value) => {
@@ -52,7 +52,7 @@ const Progress = () => {
       const response = await axios.post(backend_Url + '/user/invest-completed', { investmentId, userId, investPlusProfit }, { headers: { token } });
       console.log(response.data);
       if (response.data.success) {
-            setStateValue('claimed');
+        setStateValue('claimed');
         setMsg(response.data.message);
         setTimeout(() => setMsg(null), 5000);
         return;
@@ -67,7 +67,11 @@ const Progress = () => {
 
   return (
     <div className='pt-[55px] mb-[100px'>
-      <div className='fixed bg-white pb-2 z-50 flex justify-evenly flex-row items-center h-[40px] w-full'>
+      {
+        msg ? <Message msg={msg} /> : null
+      }
+
+      <div className='fixed bg-white pb-2 z-42 flex justify-evenly flex-row items-center h-[40px] w-full'>
         <h1 onClick={() => handleTabClick('running')} className={`text-1xl tab font-bold ${activeTab === 'running' ? 'active' : ""}`}>In Progress</h1>
         <h1 onClick={() => handleTabClick('completed')} className={`text-1xl tab font-bold ${activeTab === 'completed' ? 'active' : ""}`}>Completed</h1>
         <h1 onClick={() => handleTabClick('claimed')} className={`text-1xl tab font-bold ${activeTab === 'claimed' ? 'active' : ""}`}>Claimed</h1>
@@ -77,11 +81,8 @@ const Progress = () => {
         investmentRecords &&
         <div>
           {investmentRecords.map((item, index) => (
-            
+
             <div className='p-4 mt-[5rem] ml-2 mr-2 mb-[5rem] shadow-lg bg-white border border-[1px solid black] rounded' key={index}>
-      {
-        msg ? <Message msg={msg} /> : null
-      }
 
               <div className='flex flex-row justify-between p-2'>
                 <h1 className='font-bold'>Company name:</h1>

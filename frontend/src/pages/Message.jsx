@@ -6,7 +6,7 @@ const Message = ({ msg }) => {
     document.querySelector('.message').style.display = 'none';
   }, 5000);
   return (          
-        <div className={`${msg.length  <30 ? 'h-[75px]' : 'h-[125px]'} message z-40 flex items-center w-[80%] fixed top-[4rem] left-1/2 -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded`} >
+        <div className={`${msg.length  <30 ? 'h-[75px]' : 'h-[125px]'} message z-45 flex items-center w-[80%] fixed top-[4rem] left-1/2 -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded`} >
           <h1>{msg}</h1>
         </div>
   )
