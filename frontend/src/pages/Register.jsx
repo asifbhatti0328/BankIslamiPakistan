@@ -25,44 +25,14 @@ const Register = () => {
   }, [navigate, token])
 
 
-
-
   const onSubmitHandler = async (event) => {
     event.preventDefault();
 
-    if (fullName === '' && email === '' && phone === '' && password === '') {
-      setMsg('Please Fill In All Fields');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-    if (fullName === '') {
-      setMsg('Please Enter Your Full Name');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-    if (email === '') {
-      setMsg('Please Enter Your Email');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-    if (phone === '') {
-      setMsg('Please Enter Your Phone Number');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-    if (password === '') {
-      setMsg('Please Enter A Password');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-
     try {
       const response = await axios.post(backend_Url + '/user/register', { fullName, email, phone, password });
+      setMsg(response.data.message);
+      setTimeout(() => setMsg(null), 5000);
+
       if (response.data.success) {
         setToken(response.data.token);
         localStorage.setItem('token', response.data.token);
@@ -96,15 +66,15 @@ const Register = () => {
         <div className='flex items-center justify-end w-full'>
           <h3 className='text-1xl font-bold px-2'>پورا نام درج کریں</h3>
         </div>
-        <TextField label="Full Name" variant="outlined" onChange={(e) => setfullName(e.target.value)} value={fullName} className='w-full px-3 py-2' type="text"/>
+        <TextField label="Full Name" variant="outlined" onChange={(e) => setfullName(e.target.value)} value={fullName} className='w-full px-3 py-2' type="text" />
         <div className='flex items-center justify-end w-full'>
           <h3 className='text-1xl font-bold px-2'>ای میل درج کریں</h3>
         </div>
-        <TextField label="Email" variant="outlined" onChange={(e) => setemail(e.target.value)} value={email} className='w-full px-3 py-2' type="email" />
+        <TextField label="Email" placeholder='example@gmail.com' variant="outlined" onChange={(e) => setemail(e.target.value)} value={email} className='w-full px-3 py-2' type="email" />
         <div className='flex items-center justify-end w-full'>
           <h3 className='text-1xl font-bold px-2'>فون نمبر درج کریں</h3>
         </div>
-        <TextField label="Phone" variant="outlined" onChange={(e) => setphone(e.target.value)} value={phone} className='w-full px-3 py-2' type="number" />
+        <TextField label="Phone Number" placeholder='03XXXXXXXXX' variant="outlined" onChange={(e) => setphone(e.target.value)} value={phone} className='w-full px-3 py-2' type="number" />
         <div className='flex items-center justify-end w-full'>
           <h3 className='text-1xl font-bold px-2'>پاس ورڈ درج کریں</h3>
         </div>

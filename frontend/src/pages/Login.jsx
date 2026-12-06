@@ -29,32 +29,12 @@ const Login = () => {
   const onSubmitHandler = async (event) => {
     event.preventDefault();
 
-            if(phone === '' && password === ''){
-      setMsg('Please Fill In All Fields');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-
-        if(phone === ''){
-      setMsg('Please Enter Phone Number');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-    if(password === ''){
-      setMsg('Please Enter Password');
-      setTimeout(() => setMsg(null), 5000);
-      return;
-    }
-
-
-
-
-
 
     try {
       const response = await axios.post(backend_Url + '/user/login', { phone, password });
+      setMsg(response.data.message);
+      setTimeout(() => setMsg(null), 5000);
+
       if (response.data.success) {
         setToken(response.data.token);
         localStorage.setItem('token', response.data.token);
@@ -85,7 +65,7 @@ const Login = () => {
         <div className='flex items-center justify-end w-full'>
           <h3 className='text-1xl font-bold px-2'>فون نمبر درج کریں</h3>
         </div>
-        <TextField label="Phone" variant="outlined" onChange={(e) => setphone(e.target.value)} value={phone} className='w-full px-3 py-2' type="Phone" />
+        <TextField label="Phone Number" placeholder='03XXXXXXXXX' variant="outlined" onChange={(e) => setphone(e.target.value)} value={phone} className='w-full px-3 py-2' type="number" />
         <div className='flex items-center justify-end w-full'>
           <h3 className='text-1xl font-bold px-2'>پاس ورڈ درج کریں</h3>
         </div>

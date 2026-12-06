@@ -121,17 +121,17 @@ const Home = () => {
         <div className='h-[50%] flex items-center justify-around'>
           <div className='text-center'>
             <h1>Total Deposit</h1>
-            <h1 className='text-1xl font-bold'>{userData.totalDeposit}</h1>
+            <h1 className='text-1xl font-bold'>PKR {Number(userData.totalDeposit).toLocaleString()}</h1>
           </div>
           <div className='text-center'>
             <h1>Total Invest</h1>
-            <h1 className='text-1xl font-bold'>{userData.totalInvest}</h1>
+            <h1 className='text-1xl font-bold'>PKR {Number(userData.totalInvest).toLocaleString()}</h1>
           </div>
         </div>
         <div className='w-[100%] h-[50%] flex items-center justify-center'>
           <div className='text-center'>
             <h1>Total Withdraw</h1>
-            <h1 className='text-1xl font-bold'>{userData.totalWithdraw}</h1>
+            <h1 className='text-1xl font-bold'>PKR {Number(userData.totalWithdraw).toLocaleString()}</h1>
           </div>
         </div>
       </div>

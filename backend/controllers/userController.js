@@ -6,30 +6,52 @@ import jwt from 'jsonwebtoken'
 
 
 const createToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET)
+    return jwt.sign({ id }, process.env.JWT_SECRET,{
+        expiresIn: '7d'
+    })
 }
 
 //Route for user login
 const loginUser = async (req, res) => {
     try {
-        const {phone,password}= req.body;
-        const user= await userModel.findOne({phone});
+        const { phone, password } = req.body;
 
-        if(!user) {
-            return res.json({success:false, message: "User doesn't exists"});
+        //validation
+        if(!phone && !password) {
+            return res.json({ success: false, message: "Please Enter all the fields" });
+        }
+        
+        if (!phone) {
+            return res.json({ success: false, message: "Please Enter a Phone Number" });
         }
 
-        const isMatch= await bcrypt.compare(password,user.password);
+                if (phone.length < 11) {
+            return res.json({ success: false, message: "Please Enter a 11-digit Phone Number" });
+        }
 
-        if(isMatch){
-            const token= createToken(user._id);
-            res.json({success:true, token});
-        }else{
-          res.json({success:false, message:"Invalid Password"})  
+
+        if (!password || password.length < 8) {
+            return res.json({ success: false, message: "Please Enter a Password (8 characters long)" });
+        }
+
+
+        const user = await userModel.findOne({ phone });
+
+        if (!user) {
+            return res.json({ success: false, message: "User doesn't exists" });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (isMatch) {
+            const token = createToken(user._id);
+            res.json({ success: true, message: "Login Successfull", token });
+        } else {
+            res.json({ success: false, message: "Invalid Password" })
         }
     } catch (error) {
         console.log(error);
-        res.json({success:false, message:error.message});
+        res.json({ success: false, message: error.message });
     }
 }
 
@@ -37,7 +59,35 @@ const loginUser = async (req, res) => {
 //Route for user Register
 const registerUser = async (req, res) => {
     try {
-        const { fullName,email, phone, password } = req.body;
+        const { fullName, email, phone, password } = req.body;
+
+        //validation
+        if(!fullName && !email && !phone && !password) {
+            return res.json({ success: false, message: "Please Enter all the fields" });
+        }
+
+        if (!fullName) {
+            return res.json({ success: false, message: "Please Enter a FullName" });
+        }
+
+        if (!email) {
+            return res.json({ success: false, message: "Please Enter a Email" });
+        }
+
+        if (!phone) {
+            return res.json({ success: false, message: "Please Enter a Phone Number" });
+        }
+       
+                if (phone.length < 11) {
+            return res.json({ success: false, message: "Please Enter a 11-digit Phone Number" });
+        }
+
+        
+
+        if (!password || password.length < 8) {
+            return res.json({ success: false, message: "Please Enter a Password (8 characters long)" });
+        }
+
 
 
 
@@ -70,7 +120,7 @@ const registerUser = async (req, res) => {
         }
 
 
-                //validating strong password
+        //validating strong password
         if (password.length < 8) {
             return res.json({ success: false, message: "Please enter a 8 character password" });
         }
@@ -92,7 +142,7 @@ const registerUser = async (req, res) => {
         const user = await newUser.save();
 
         const token = createToken(user._id);
-        res.json({ success: true, token });
+        res.json({ success: true, message: "Registeration Successfull", token });
     } catch (error) {
         console.log(error);
         res.json({ success: false, message: error.message })
